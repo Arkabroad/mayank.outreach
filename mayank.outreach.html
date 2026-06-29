@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mayank Rale — Cold Outreach Playbook</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:         #090B0F;
+  --bg2:        #0F1218;
+  --bg3:        #151820;
+  --surface:    #1C2030;
+  --border:     rgba(255,255,255,0.07);
+  --border2:    rgba(255,255,255,0.04);
+  --violet:     #7C6FE8;
+  --violet-soft:rgba(124,111,232,0.12);
+  --violet-glow:rgba(124,111,232,0.06);
+  --cream:      #F0EDE8;
+  --cream2:     rgba(240,237,232,0.7);
+  --cream3:     rgba(240,237,232,0.38);
+  --teal:       #3DBFA0;
+  --teal-soft:  rgba(61,191,160,0.1);
+  --amber:      #E8A84A;
+  --amber-soft: rgba(232,168,74,0.1);
+  --red:        #E05252;
+  --red-soft:   rgba(224,82,82,0.1);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page { max-width: 820px; margin: 0 auto; padding: 0 32px 100px; }
+
+.cover { position: relative; margin: 0 -32px; padding: 80px 64px 64px; background: var(--bg); overflow: hidden; border-bottom: 1px solid var(--border); }
+.cover-noise { position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; }
+.cover-gradient { position: absolute; top: -150px; right: -150px; width: 700px; height: 700px; background: radial-gradient(circle at 75% 25%, rgba(124,111,232,0.09) 0%, transparent 60%); pointer-events: none; }
+.cover-gradient-2 { position: absolute; bottom: -100px; left: -100px; width: 500px; height: 500px; background: radial-gradient(circle at 20% 80%, rgba(61,191,160,0.05) 0%, transparent 60%); pointer-events: none; }
+.cover-tag { display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--violet); border: 1px solid rgba(124,111,232,0.3); background: rgba(124,111,232,0.06); padding: 5px 12px; border-radius: 2px; margin-bottom: 28px; position: relative; }
+.cover-tag::before { content:''; width:5px; height:5px; background:var(--violet); border-radius:50%; flex-shrink:0; }
+.cover h1 { font-family: 'Instrument Serif', serif; font-size: 54px; line-height: 1.1; color: var(--cream); margin-bottom: 8px; position: relative; letter-spacing: -0.5px; }
+.cover h1 em { color: var(--violet); font-style: italic; }
+.cover-sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--cream3); letter-spacing: 1.5px; margin-bottom: 48px; position: relative; }
+.cover-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; position: relative; }
+.cover-meta-item { background: var(--bg2); padding: 16px 20px; }
+.cover-meta-label { font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--violet); margin-bottom: 5px; }
+.cover-meta-val { font-size: 13px; color: var(--cream2); font-weight: 500; }
+.warning-strip { background: rgba(124,111,232,0.06); border: 1px solid rgba(124,111,232,0.2); border-radius: 4px; padding: 18px 24px; margin: 40px 0 0; display: flex; gap: 16px; align-items: flex-start; }
+.warning-icon { font-size: 18px; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+.warning-text { font-size: 13px; color: var(--cream2); line-height: 1.65; }
+.warning-text strong { color: var(--violet); font-weight: 600; }
+
+.section { margin-top: 72px; }
+.section-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.section-num { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--violet); flex-shrink: 0; margin-top: 3px; }
+.section-title { font-family: 'Instrument Serif', serif; font-size: 28px; color: var(--cream); letter-spacing: -0.3px; flex: 1; }
+.section-sublabel { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--cream3); }
+
+.snapshot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.snapshot-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 20px 22px; }
+.snapshot-card.wide { grid-column: span 2; }
+.snapshot-card-label { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--violet); margin-bottom: 10px; }
+.snapshot-card-body { font-size: 13.5px; color: var(--cream2); line-height: 1.65; }
+.snapshot-card-body strong { color: var(--cream); font-weight: 600; }
+
+.insight { background: var(--bg2); border-left: 2px solid var(--violet); border-radius: 0 6px 6px 0; padding: 18px 22px; margin: 16px 0; }
+.insight-label { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--violet); margin-bottom: 8px; }
+.insight p { font-size: 13px; color: var(--cream2); line-height: 1.7; }
+
+.tier-block { margin-bottom: 28px; }
+.tier-label { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.tier-badge { font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; border: 1px solid; }
+.tier-badge.primary { color: var(--violet); border-color: rgba(124,111,232,0.35); background: var(--violet-soft); }
+.tier-badge.secondary { color: var(--teal); border-color: rgba(61,191,160,0.3); background: var(--teal-soft); }
+.tier-badge.tertiary { color: var(--amber); border-color: rgba(232,168,74,0.3); background: var(--amber-soft); }
+.tier-desc { font-size: 12px; color: var(--cream3); }
+.company-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.company-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; position: relative; }
+.company-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; border-radius: 6px 6px 0 0; }
+.company-card.primary::before { background: var(--violet); }
+.company-card.secondary::before { background: var(--teal); }
+.company-card.tertiary::before { background: var(--amber); }
+.company-name { font-weight: 700; font-size: 13.5px; color: var(--cream); margin-bottom: 3px; }
+.company-type { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cream3); margin-bottom: 8px; }
+.company-why { font-size: 12px; color: var(--cream2); line-height: 1.55; }
+.company-pain { margin-top: 8px; font-size: 11px; color: var(--violet); font-family: 'JetBrains Mono', monospace; }
+
+.stakeholder-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+.stakeholder-table th { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--violet); text-align: left; padding: 10px 16px; background: var(--bg2); border-bottom: 1px solid var(--border); border-right: 1px solid var(--border2); }
+.stakeholder-table th:last-child { border-right: none; }
+.stakeholder-table td { padding: 12px 16px; font-size: 12.5px; color: var(--cream2); border-bottom: 1px solid var(--border2); vertical-align: top; line-height: 1.55; }
+.stakeholder-table tr:last-child td { border-bottom: none; }
+.stakeholder-table td:first-child { font-weight: 700; color: var(--cream); font-size: 13px; white-space: nowrap; }
+.stakeholder-table tr:nth-child(odd) td { background: var(--bg2); }
+.stakeholder-table tr:nth-child(even) td { background: var(--surface); }
+.priority-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.dot-violet { background: var(--violet); }
+.dot-teal { background: var(--teal); }
+.dot-amber { background: var(--amber); }
+
+.search-block { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 12px; }
+.search-block-header { background: var(--bg3); padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.search-block-title { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--cream3); }
+.search-block-body { padding: 14px 18px; display: flex; flex-direction: column; gap: 7px; }
+.search-term { display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--cream); }
+.search-term::before { content: '›'; color: var(--violet); font-size: 16px; line-height: 1; flex-shrink: 0; }
+
+.protocol-steps { list-style: none; display: flex; flex-direction: column; gap: 0; }
+.protocol-step { display: grid; grid-template-columns: 48px 1fr; background: var(--bg2); border: 1px solid var(--border); border-bottom: none; position: relative; }
+.protocol-step:first-child { border-radius: 6px 6px 0 0; }
+.protocol-step:last-child { border-bottom: 1px solid var(--border); border-radius: 0 0 6px 6px; }
+.step-num { background: var(--bg3); border-right: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: center; padding: 18px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--violet); }
+.step-content { padding: 16px 20px; }
+.step-title { font-weight: 700; font-size: 13.5px; color: var(--cream); margin-bottom: 5px; }
+.step-body { font-size: 12.5px; color: var(--cream2); line-height: 1.65; }
+.step-body strong { color: var(--cream); font-weight: 600; }
+.step-body em { color: var(--violet); font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+
+.signal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.signal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
+.signal-emoji { font-size: 20px; margin-bottom: 8px; line-height: 1; }
+.signal-title { font-weight: 700; font-size: 13px; color: var(--cream); margin-bottom: 4px; }
+.signal-body { font-size: 12px; color: var(--cream2); line-height: 1.6; }
+.signal-example { margin-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--violet); border-left: 2px solid var(--violet); padding-left: 8px; line-height: 1.5; }
+
+.msg-block { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 16px; }
+.msg-header { background: var(--bg3); padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.msg-header-left { display: flex; flex-direction: column; gap: 3px; }
+.msg-title { font-weight: 700; font-size: 13px; color: var(--cream); }
+.msg-subtitle { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1.5px; color: var(--cream3); }
+.msg-char { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--teal); background: var(--teal-soft); border: 1px solid rgba(61,191,160,0.2); padding: 3px 8px; border-radius: 2px; }
+.msg-body { padding: 20px 22px; font-size: 13.5px; color: var(--cream2); line-height: 1.8; white-space: pre-wrap; }
+.msg-body .placeholder { color: var(--violet); font-weight: 600; }
+.msg-annotation { background: var(--bg3); border-top: 1px solid var(--border); padding: 12px 20px; display: flex; flex-direction: column; gap: 6px; }
+.msg-annotation-row { display: flex; gap: 10px; align-items: flex-start; font-size: 11.5px; color: var(--cream3); line-height: 1.5; }
+.msg-annotation-row::before { content: '↑'; color: var(--violet); font-size: 12px; flex-shrink: 0; line-height: 1.4; }
+
+.do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.dd-card { border-radius: 6px; overflow: hidden; border: 1px solid; }
+.dd-card.do { border-color: rgba(61,191,160,0.3); }
+.dd-card.dont { border-color: rgba(224,82,82,0.25); }
+.dd-header { padding: 9px 14px; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
+.dd-card.do .dd-header { background: var(--teal-soft); color: var(--teal); }
+.dd-card.dont .dd-header { background: var(--red-soft); color: var(--red); }
+.dd-body { padding: 14px 16px; background: var(--bg2); }
+.dd-body ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.dd-body li { font-size: 12.5px; color: var(--cream2); display: flex; gap: 8px; align-items: flex-start; line-height: 1.5; }
+.dd-body li::before { flex-shrink: 0; line-height: 1.5; }
+.dd-card.do .dd-body li::before { content: '✓'; color: var(--teal); }
+.dd-card.dont .dd-body li::before { content: '✗'; color: var(--red); }
+
+.track-table { width: 100%; border-collapse: collapse; }
+.track-table th { font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--violet); text-align: left; padding: 10px 14px; background: var(--bg3); border: 1px solid var(--border); border-bottom: 1px solid rgba(124,111,232,0.2); }
+.track-table td { padding: 12px 14px; font-size: 12px; color: var(--cream2); border: 1px solid var(--border2); vertical-align: top; line-height: 1.5; }
+.track-table tr:nth-child(odd) td { background: var(--bg2); }
+.track-table tr:nth-child(even) td { background: var(--surface); }
+.status-pill { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1px; padding: 3px 8px; border-radius: 2px; border: 1px solid; white-space: nowrap; }
+.sp-sent { color: var(--violet); border-color: rgba(124,111,232,0.3); background: var(--violet-soft); }
+.sp-replied { color: var(--teal); border-color: rgba(61,191,160,0.3); background: var(--teal-soft); }
+.sp-dead { color: var(--cream3); border-color: var(--border); background: transparent; }
+.sp-followup { color: var(--amber); border-color: rgba(232,168,74,0.3); background: var(--amber-soft); }
+
+.footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.footer-brand { font-family: 'Instrument Serif', serif; font-size: 22px; color: var(--cream); }
+.footer-brand span { color: var(--violet); }
+.footer-meta { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1.5px; color: var(--cream3); }
+
+hr.divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+.mt-4 { margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-noise"></div>
+  <div class="cover-gradient"></div>
+  <div class="cover-gradient-2"></div>
+  <div class="cover-tag">Ark Abroad · Confidential Client Document</div>
+  <h1>Cold Outreach<br><em>Playbook</em></h1>
+  <p class="cover-sub">Mayank Rale &nbsp;·&nbsp; Canberra (open to all regional Australia) &nbsp;·&nbsp; 2026</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Target Role</div>
+      <div class="cover-meta-val">IT Support / Helpdesk — L1 & L2</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Primary Market</div>
+      <div class="cover-meta-val">MSPs, Healthcare, Government — Regional Australia</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Visa Status</div>
+      <div class="cover-meta-val">485 · Full Work Rights · Feb 2029</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Availability</div>
+      <div class="cover-meta-val">Immediate · Relocate Anywhere Regional</div>
+    </div>
+  </div>
+  <div class="warning-strip mt-4">
+    <div class="warning-icon">⚡</div>
+    <div class="warning-text">
+      This is not a LinkedIn optimisation doc — that's done. This playbook is about one thing: <strong>getting into conversations with people who can hire you before a job is ever posted.</strong> Every section is built for execution. Read it once, then use it.
+    </div>
+  </div>
+</div>
+
+
+<!-- SECTION 01 — SNAPSHOT -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <h2 class="section-title">The Snapshot — Know This Before Writing a Single Message</h2>
+    <span class="section-sublabel">Positioning Summary</span>
+  </div>
+
+  <div class="snapshot-grid">
+
+    <div class="snapshot-card">
+      <div class="snapshot-card-label">The Pitch in One Line</div>
+      <div class="snapshot-card-body"><strong>CompTIA A+ certified IT support professional with an ANU Master's, a fully documented home lab (Active Directory, osTicket, Windows Server 2022), and frontline customer service experience — ready to relocate immediately to any regional location in Australia and start within days.</strong></div>
+    </div>
+
+    <div class="snapshot-card">
+      <div class="snapshot-card-label">Why He's Different From Every Other L1/L2 Candidate</div>
+      <div class="snapshot-card-body">Most candidates applying for Level 1 and Level 2 helpdesk roles show a certification and nothing else. Mayank has the cert, a real home lab published on GitHub where anyone can verify the work, and SOPs he wrote during his internship that the team was still using after he left. He also troubleshot real-world data tool failures during his ANU internship — diagnosing root causes, not just reporting them. Add the fact that he is willing to relocate immediately to regional Australia, where most candidates are not, and he fills a gap most local applicants refuse to touch.</div>
+    </div>
+
+    <div class="snapshot-card">
+      <div class="snapshot-card-label">Hard Numbers to Use</div>
+      <div class="snapshot-card-body">
+        <strong>6,000+</strong> — records cleaned, validated and structured during his ANU internship across 50+ universities<br>
+        <strong>50+</strong> — web-based data tools diagnosed and resolved during the internship<br>
+        <strong>5</strong> — home lab projects completed and published on GitHub covering AD, GPO, osTicket, domain join and network troubleshooting<br>
+        <strong>4</strong> — real Level 1 and Level 2 helpdesk scenarios simulated: password resets, account lockouts, user onboarding, account management<br>
+        <strong>2</strong> — SOPs written from scratch during the internship that became the team's primary reference guide after handover<br><br>
+        <span style="color:var(--violet);">Use one per message. Not all of them. Each number tells a complete story on its own.</span>
+      </div>
+    </div>
+
+    <div class="snapshot-card">
+      <div class="snapshot-card-label">The Three Roles He's Targeting</div>
+      <div class="snapshot-card-body">
+        <strong>Primary:</strong> IT Support Officer L1 · Helpdesk Analyst L1 · Service Desk Technician<br>
+        <strong>Level 2 Stretch:</strong> IT Support Analyst L2 · Desktop Support Technician · Systems Support Officer<br>
+        <strong>Adjacent:</strong> IT Administrator (small business) · Junior Systems Administrator · IT Field Technician (regional)<br><br>
+        <span style="color:var(--violet);">Leading with "IT Support" opens more regional doors than "Helpdesk" — smaller businesses in regional areas use the former title far more often on SEEK and LinkedIn.</span>
+      </div>
+    </div>
+
+    <div class="snapshot-card wide">
+      <div class="snapshot-card-label">The Core Angle — What Every Message Should Communicate</div>
+      <div class="snapshot-card-body">
+        Regional businesses, healthcare providers, and government agencies across Australia are running IT support operations with thin teams and significant skill gaps — and they struggle to attract experienced candidates because most people won't relocate. Mayank will. He's CompTIA A+ certified, has built and documented a real Active Directory and helpdesk environment from scratch, and brings the communication skills to explain technical issues to non-technical staff — something that is genuinely rare at this level. The core message behind every outreach: <strong>"I have the certification, the hands-on lab experience, and the ability to communicate clearly with non-technical users — and I will come to you, wherever you are in regional Australia."</strong>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- SECTION 02 — 20 TARGET COMPANIES -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <h2 class="section-title">20 Companies to Target — With Detail</h2>
+    <span class="section-sublabel">Real Companies · Real Pain · Who to Find</span>
+  </div>
+
+  <div class="insight">
+    <div class="insight-label">The Strategic Bet Behind This List</div>
+    <p>Every company on this list operates in regional Australia, runs IT operations with small or stretched teams, and has genuine difficulty attracting IT support candidates willing to relocate. MSPs are Tier 1 because they hire continuously for L1/L2 roles and one good fit often leads to full-time conversion. Healthcare and government follow because they have mandated IT infrastructure requirements, high ticket volumes, and the kind of structured environments where Mayank's documentation skills — SOPs, ticketing, Active Directory — are immediately useful. Mayank's willingness to relocate anywhere is the unlock that removes the single biggest barrier most of these employers face.</p>
+  </div>
+
+  <!-- TIER 1 -->
+  <div class="tier-block">
+    <div class="tier-label">
+      <span class="tier-badge primary">Tier 1 — Start Here · 8 Companies</span>
+      <span class="tier-desc">Regional MSPs and IT service providers — continuous L1/L2 hiring, direct hiring manager access, high conversion from contract to permanent</span>
+    </div>
+    <div class="company-grid">
+
+      <div class="company-card primary">
+        <div class="company-name">Dicker Data (Regional Reseller Network)</div>
+        <div class="company-type">MSP / IT Distribution · NSW Regional</div>
+        <div class="company-why">Dicker Data works with hundreds of regional resellers across NSW, Victoria and Queensland who constantly need L1/L2 support staff. Their partner network is the entry point — find a Dicker Data partner in your target regional area and approach the MSP directly. Mayank's AD, Windows Server and osTicket experience maps directly to the day-one job at any partner site.</div>
+        <div class="company-pain">Pain: Regional MSP partners struggle to find certified L1/L2 staff who will actually relocate. Mayank is one of the few who will.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: IT Manager or Operations Manager · LinkedIn search: "IT Manager" "MSP" "Wagga" OR "Albury" OR "Orange" OR "Ballarat"</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">Commander IT</div>
+        <div class="company-type">MSP · Regional Coverage across VIC, NSW, QLD</div>
+        <div class="company-why">Commander IT provides managed IT services to regional businesses including healthcare, retail and professional services. They run structured helpdesk operations that match Mayank's osTicket and ticketing lifecycle experience. Their regional footprint means they are permanently understaffed at the L1/L2 level and actively seek candidates who will relocate.</div>
+        <div class="company-pain">Pain: They routinely list L1 helpdesk roles that stay open for months because metro candidates won't move. Mayank closes that gap immediately.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Service Desk Team Leader or IT Operations Manager · LinkedIn search: "Commander IT" "service desk" OR "helpdesk"</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">Nexon Asia Pacific</div>
+        <div class="company-type">MSP · Regional and Metro · QLD, NSW</div>
+        <div class="company-why">Nexon operates a structured managed services practice with genuine L1 and L2 helpdesk tiers, Windows Server environments and M365 deployments — the exact stack Mayank has built and documented in his home lab. They have regional clients in healthcare and government, which adds migration pathway value for Mayank's 491 planning.</div>
+        <div class="company-pain">Pain: Finding certified L1/L2 staff who can hit the ground running on AD, M365 and Windows Server without months of onboarding.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Service Desk Manager or Technical Lead · LinkedIn search: "Nexon" "service desk" "IT support"</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">Findex (IT Support Division)</div>
+        <div class="company-type">Accounting / Financial Services · Regional Australia</div>
+        <div class="company-why">Findex is one of Australia's largest regional professional services firms with offices in over 100 regional towns. Their internal IT team supports a distributed workforce across all those locations and regularly needs L1/L2 support staff who understand Windows environments, M365 and ticketing systems. Mayank's Excel and data accuracy background from his internship is a bonus for a financial services context.</div>
+        <div class="company-pain">Pain: Distributed regional IT support is hard to staff. Mayank is both technically ready and willing to be in the right location.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: IT Support Manager or Head of IT · LinkedIn search: "Findex" "IT support" OR "service desk"</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">FortiTech IT (formerly Harbour IT)</div>
+        <div class="company-type">MSP · NSW Regional</div>
+        <div class="company-why">FortiTech serves regional NSW businesses with managed IT services including helpdesk, infrastructure and cloud migration. Their L1/L2 team handles AD administration, Windows troubleshooting and M365 support daily — Mayank's home lab covers all of this. Regional MSPs like FortiTech rarely post publicly; direct outreach almost always outperforms job boards here.</div>
+        <div class="company-pain">Pain: Hard to attract certified candidates to regional NSW. A direct message from someone already willing to relocate stands out immediately.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: IT Manager or Service Delivery Manager · LinkedIn search: "FortiTech" OR "Harbour IT" "IT support"</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">Logicalis Australia</div>
+        <div class="company-type">MSP · National with Regional Clients</div>
+        <div class="company-why">Logicalis runs large-scale managed IT support contracts for government and enterprise clients across regional Australia. Their L1/L2 support roles require AD proficiency, ticketing system experience and the ability to follow documented processes — all of which Mayank has built and can demonstrate with his GitHub portfolio. They have structured graduate and junior pathways.</div>
+        <div class="company-pain">Pain: High-volume L1 tickets require staff who can follow SOPs precisely and escalate correctly. Mayank wrote SOPs from scratch — he doesn't just follow them.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Service Desk Team Lead or Talent Acquisition · LinkedIn search: "Logicalis" "IT support" "helpdesk"</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">Techium</div>
+        <div class="company-type">MSP · Regional VIC and NSW</div>
+        <div class="company-why">Techium is a regional-focused MSP serving small and medium businesses in Victoria and NSW. They run lean IT teams where L1/L2 staff are expected to handle AD, networking basics and M365 with minimal supervision — exactly the environment Mayank's self-directed home lab prepared him for. Small MSPs like Techium often hire via direct outreach more than job boards.</div>
+        <div class="company-pain">Pain: They need someone technically capable who can also explain issues to small business owners without condescension. Mayank's retail background makes him better at this than most technical candidates.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Managing Director or IT Manager · LinkedIn search: "Techium" "IT support" OR "managed services"</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">Citadel Group (IT Managed Services)</div>
+        <div class="company-type">IT Services · Government and Healthcare · ACT and Regional</div>
+        <div class="company-why">Citadel Group delivers IT services to Australian government and healthcare organisations, including regional facilities. Their helpdesk operations require staff who can handle sensitive data environments with clear documentation and escalation protocols. Mayank's ANU background and data privacy coursework add credibility in this regulated context.</div>
+        <div class="company-pain">Pain: Government IT environments require documentation discipline that most L1 candidates don't have. Mayank's SOP writing sets him apart immediately.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Service Desk Manager or Recruitment · LinkedIn search: "Citadel Group" "IT support" "service desk"</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TIER 2 -->
+  <div class="tier-block">
+    <div class="tier-label">
+      <span class="tier-badge secondary">Tier 2 — Strong Secondary · 8 Companies</span>
+      <span class="tier-desc">Regional healthcare, local councils and education providers — structured IT support environments, regional locations, strong alignment with 491 visa pathway requirements</span>
+    </div>
+    <div class="company-grid">
+
+      <div class="company-card secondary">
+        <div class="company-name">Murrumbidgee Local Health District</div>
+        <div class="company-type">Healthcare · Regional NSW (Wagga Wagga)</div>
+        <div class="company-why">MLHD operates hospitals and health services across regional NSW and employs IT support staff to maintain clinical systems, Windows environments and helpdesk operations. Healthcare IT in regional areas qualifies under the 491 pathway and the District regularly struggles to attract IT candidates. Mayank's structured troubleshooting approach and documentation background directly fit clinical IT support requirements.</div>
+        <div class="company-pain">Pain: Clinical staff need IT support that is calm, clear and fast — exactly what Mayank's retail and internship experience trained him to deliver.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: IT Support Team Lead or ICT Manager · LinkedIn search: "Murrumbidgee Local Health" "IT support" OR "ICT"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">Ballarat Health Services</div>
+        <div class="company-type">Healthcare · Regional VIC (Ballarat)</div>
+        <div class="company-why">Ballarat Health Services runs a large regional hospital network with dedicated ICT teams supporting clinical and administrative systems. L1/L2 helpdesk roles involve AD administration, hardware support and M365 — Mayank's exact lab stack. Ballarat is a major regional centre that qualifies for 491 points and has strong employment infrastructure for new arrivals.</div>
+        <div class="company-pain">Pain: ICT teams at regional hospitals run lean and need L1 staff who can be trusted to follow process and escalate correctly under pressure.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: ICT Manager or IT Operations Lead · LinkedIn search: "Ballarat Health" "ICT" OR "IT support"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">Orange City Council</div>
+        <div class="company-type">Local Government · Regional NSW (Orange)</div>
+        <div class="company-why">Orange City Council employs an internal IT team supporting council operations, including Windows infrastructure, M365 and helpdesk. Local government IT roles in regional areas count toward 491 visa points and offer stable, full-time employment. Councils rarely find candidates willing to relocate to regional NSW at the L1/L2 level, making Mayank's profile immediately interesting.</div>
+        <div class="company-pain">Pain: Council IT teams are understaffed relative to their support ticket volume and struggle to attract metro-trained candidates to regional NSW.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: IT Manager or ICT Systems Administrator · LinkedIn search: "Orange City Council" "IT" OR "ICT"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">Dubbo Regional Council</div>
+        <div class="company-type">Local Government · Regional NSW (Dubbo)</div>
+        <div class="company-why">Dubbo is a major regional hub and the Council runs IT operations across multiple sites. Their internal ICT team handles helpdesk, infrastructure and user support for council staff. Mayank's structured approach to troubleshooting and documentation is exactly what a small-team council IT environment needs. Dubbo is a strong 491 location.</div>
+        <div class="company-pain">Pain: Small IT team, wide user base, limited budget for extensive training — they need someone who arrives ready to contribute from week one.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: IT Manager or Infrastructure Officer · LinkedIn search: "Dubbo Regional Council" "IT" OR "technology"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">Charles Sturt University</div>
+        <div class="company-type">Education · Regional NSW (Bathurst, Orange, Wagga, Albury)</div>
+        <div class="company-why">CSU operates across multiple regional campuses and runs a centralised IT support function serving students and staff. They hire L1/L2 service desk staff for their campus sites and have a structured ticketing and escalation process. Mayank's ANU academic background and data management experience make him a credible candidate in a university IT environment.</div>
+        <div class="company-pain">Pain: Campus IT support requires someone who can handle high ticket volume, stay calm under pressure and explain issues to non-technical students — all of which Mayank has demonstrated.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: IT Service Desk Team Leader or Campus IT Manager · LinkedIn search: "Charles Sturt University" "IT" "service desk" OR "helpdesk"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">Southern Cross Care (NSW & ACT)</div>
+        <div class="company-type">Aged Care / Healthcare · Regional NSW</div>
+        <div class="company-why">Southern Cross Care operates aged care facilities across regional NSW and employs IT support staff to maintain clinical systems and end-user hardware. Healthcare and aged care regional roles qualify under 491, and organisations in this sector have high IT support demand with persistent staffing gaps. Mayank's patient communication style from retail maps well to aged care IT support.</div>
+        <div class="company-pain">Pain: Clinical staff at aged care facilities need IT support that is accessible and non-technical in its communication — exactly how Mayank operates.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: IT Manager or Systems Support Officer · LinkedIn search: "Southern Cross Care" "IT" OR "technology"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">Wodonga TAFE</div>
+        <div class="company-type">Education / VET · Regional VIC (Wodonga/Albury)</div>
+        <div class="company-why">Wodonga TAFE delivers vocational education across the Albury-Wodonga region and employs IT support staff for campus operations. TAFE IT environments typically involve Windows desktop support, M365 and ticketing — Mayank's exact skill set. The Albury-Wodonga area qualifies for 491 visa points and is a strong regional relocation target.</div>
+        <div class="company-pain">Pain: TAFE IT teams need reliable L1/L2 support who can handle end-user issues without escalating unnecessarily — and Mayank has the troubleshooting methodology to self-resolve at the L2 level.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: IT Operations Manager or ICT Support Officer · LinkedIn search: "Wodonga TAFE" "IT" OR "ICT"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">Goulburn Valley Health</div>
+        <div class="company-type">Healthcare · Regional VIC (Shepparton)</div>
+        <div class="company-why">GV Health operates the major regional hospital in Shepparton and surrounding areas with an internal ICT team supporting clinical and administrative staff. Healthcare IT support roles in Shepparton qualify under the 491 pathway. Mayank's structured troubleshooting documentation and calm customer service background align directly with the requirements of a clinical IT support environment.</div>
+        <div class="company-pain">Pain: Regional health ICT teams carry high support volumes with small teams and need L1/L2 staff who follow process, document well and escalate cleanly.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: ICT Manager or IT Support Team Leader · LinkedIn search: "Goulburn Valley Health" "ICT" OR "IT support"</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TIER 3 -->
+  <div class="tier-block">
+    <div class="tier-label">
+      <span class="tier-badge tertiary">Tier 3 — Apply via Job Boards · 4 Companies</span>
+      <span class="tier-desc">Large enterprise and government — structured application process, use SEEK and careers pages directly</span>
+    </div>
+    <div class="company-grid">
+
+      <div class="company-card tertiary">
+        <div class="company-name">Services Australia (APS IT Roles)</div>
+        <div class="company-type">Federal Government · Regional Offices Nationally</div>
+        <div class="company-why">Services Australia operates IT support functions at regional offices across the country and regularly advertises APS Level 3–4 IT support roles. Mayank's ANU background, full working rights and clean employment record make him a competitive applicant for APS entry-level IT roles. Government IT roles in regional areas also contribute to the 491 pathway.</div>
+        <div class="company-pain">Entry point: jobs.australia.gov.au — search "IT Support" or "Service Desk" and filter by regional locations. Also check LinkedIn Jobs with "Services Australia" + "IT support".</div>
+      </div>
+
+      <div class="company-card tertiary">
+        <div class="company-name">NSW Health (eHealth NSW)</div>
+        <div class="company-type">State Government Healthcare IT · Regional NSW</div>
+        <div class="company-why">eHealth NSW manages digital health infrastructure across the NSW health system and employs IT support officers at regional hospital sites. Roles involve AD, Windows, clinical systems and ticketing — Mayank's full stack. State government roles in regional NSW qualify toward 491 points.</div>
+        <div class="company-pain">Entry point: iworkfor.nsw.gov.au — search "IT Support Officer" or "ICT Support" and filter by regional areas. SEEK also lists NSW Health IT roles under eHealth NSW.</div>
+      </div>
+
+      <div class="company-card tertiary">
+        <div class="company-name">Ventia (Infrastructure Services)</div>
+        <div class="company-type">Infrastructure Services · National with Regional Sites</div>
+        <div class="company-why">Ventia provides facilities and infrastructure services across Australia including IT support for large regional sites such as defence facilities, utilities and transport networks. Their L1/L2 IT support roles in regional areas are difficult to fill and align with Mayank's hands-on troubleshooting background.</div>
+        <div class="company-pain">Entry point: ventia.com/careers — search "IT Support" or "Service Desk". Also check SEEK with "Ventia" + "IT support" filtered to regional locations.</div>
+      </div>
+
+      <div class="company-card tertiary">
+        <div class="company-name">Datacom (Regional Helpdesk Contracts)</div>
+        <div class="company-type">IT Services / MSP · National with Regional Operations</div>
+        <div class="company-why">Datacom holds large managed helpdesk contracts with government and enterprise clients across Australia, including regional operations. Their L1/L2 roles are structured, volume-based and directly aligned with Mayank's osTicket, AD and Windows experience. Datacom also has graduate and junior pathways worth exploring directly.</div>
+        <div class="company-pain">Entry point: datacom.com/au/careers — search "IT Support" or "Service Desk". Also SEEK with "Datacom" filter. Connect with Datacom recruiters on LinkedIn directly.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- SECTION 03 — STAKEHOLDERS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <h2 class="section-title">Who Exactly to Reach Out To</h2>
+    <span class="section-sublabel">Stakeholder Map — Who Feels the Pain</span>
+  </div>
+
+  <div class="insight">
+    <div class="insight-label">The Golden Rule</div>
+    <p>Don't message HR first. At regional MSPs and small IT teams, the IT Manager or Service Desk Team Leader is the person who feels the pain of an unfilled L1/L2 role every single day. They are the ones covering extra tickets, staying back to resolve escalations and desperately hoping someone capable walks through the door. Message them directly. HR gets the paperwork — the IT Manager makes the hire.</p>
+  </div>
+
+  <table class="stakeholder-table">
+    <thead>
+      <tr>
+        <th>Title / Role</th>
+        <th>Company Size</th>
+        <th>Why They're the Right Person</th>
+        <th>Priority</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>IT Manager / IT Operations Manager</td>
+        <td>10–100 people</td>
+        <td>At MSPs and regional businesses this size, the IT Manager is both the hiring decision-maker and the person personally feeling the pain of an understaffed helpdesk. They don't need to escalate a hiring decision. A single good conversation can lead directly to a role. Mayank's combination of certification, home lab proof and willingness to relocate immediately solves their single biggest problem.</td>
+        <td><span class="priority-dot dot-violet"></span>Highest</td>
+      </tr>
+      <tr>
+        <td>Service Desk Team Leader / Help Desk Manager</td>
+        <td>50–300 people</td>
+        <td>This person manages the daily ticket queue and knows exactly how badly they need an extra L1/L2. They can champion Mayank internally and often have direct input into hiring decisions at regional organisations. Framing the outreach around reducing their team's support load is the right angle.</td>
+        <td><span class="priority-dot dot-violet"></span>Highest</td>
+      </tr>
+      <tr>
+        <td>ICT Manager (Healthcare / Council)</td>
+        <td>100–500 people</td>
+        <td>At regional hospitals and local councils, the ICT Manager oversees a small internal team and makes all IT hiring decisions. They're rarely involved in LinkedIn activity but are reachable via direct connection. The outreach should reference the specific pressures of their sector — clinical system uptime, data integrity, staff-to-IT ratios — rather than generic IT support.</td>
+        <td><span class="priority-dot dot-violet"></span>Highest</td>
+      </tr>
+      <tr>
+        <td>Managing Director / Director (Small MSP)</td>
+        <td>5–20 people</td>
+        <td>At small regional MSPs, the MD is often the technical founder and the hiring decision-maker simultaneously. They will respond to direct, specific outreach because they're used to making fast decisions. Mayank's GitHub portfolio gives them something to review immediately — don't send a message without referencing it.</td>
+        <td><span class="priority-dot dot-teal"></span>High</td>
+      </tr>
+      <tr>
+        <td>HR Manager (Regional Org with 200+ staff)</td>
+        <td>200+ people</td>
+        <td>Worth contacting at larger regional employers like health districts or councils — but only after trying to reach the ICT Manager directly. If the ICT Manager doesn't respond, HR can act as a referral pathway into the hiring team. Frame the message around the specific role type (L1/L2 IT support) and lead with the relocation availability.</td>
+        <td><span class="priority-dot dot-teal"></span>High</td>
+      </tr>
+      <tr>
+        <td>Technical Recruiter (IT Staffing Agencies)</td>
+        <td>Any</td>
+        <td>Regional IT staffing agencies — including Talent International, Finite Recruitment and DFP Recruitment — place L1/L2 candidates with government and healthcare clients regularly. A single relationship with the right recruiter can produce multiple interview opportunities across several clients. Message them directly with Mayank's exact profile and relocation availability highlighted upfront.</td>
+        <td><span class="priority-dot dot-teal"></span>High</td>
+      </tr>
+      <tr>
+        <td>Senior IT Support Analyst / Senior Systems Admin (Peer)</td>
+        <td>Any size</td>
+        <td>Reaching out to a peer one level above — someone who has been doing L1/L2 IT support in a regional area for 2–5 years — is the best way to get an internal referral before a role is posted. They know when their team is about to hire. Frame the message as curiosity about their experience working regionally, not as a job ask. Ask for a 15-minute call. That conversation often becomes a referral.</td>
+        <td><span class="priority-dot dot-amber"></span>Medium</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- SECTION 04 — SEARCH TERMS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <h2 class="section-title">LinkedIn Search Terms</h2>
+    <span class="section-sublabel">Exact Strings · Filter by Regional Australia Locations</span>
+  </div>
+
+  <p style="font-size:13px; color:var(--cream3); margin-bottom:20px;">Use the LinkedIn search bar, select <strong style="color:var(--cream)">People</strong>, then filter <strong style="color:var(--cream)">Location: [Target Regional City]</strong>. For company-first: go to their company page and search their People tab. All strings below are copy-paste ready.</p>
+
+  <div class="search-block">
+    <div class="search-block-header"><span class="search-block-title">Block 1 — Primary Decision-Makers at MSPs and Regional IT Teams</span></div>
+    <div class="search-block-body">
+      <span class="search-term">"IT Manager" "managed services" regional</span>
+      <span class="search-term">"IT Operations Manager" "MSP"</span>
+      <span class="search-term">"Service Desk Manager" OR "Help Desk Manager" regional</span>
+      <span class="search-term">"ICT Manager" "local council" OR "health"</span>
+      <span class="search-term">"Managing Director" "IT" OR "technology" "regional"</span>
+    </div>
+  </div>
+
+  <div class="search-block">
+    <div class="search-block-header"><span class="search-block-title">Block 2 — Hiring Managers in Healthcare and Government IT</span></div>
+    <div class="search-block-body">
+      <span class="search-term">"ICT Manager" OR "IT Manager" "health" "NSW" OR "VIC" OR "QLD"</span>
+      <span class="search-term">"IT Support Manager" "council" OR "government"</span>
+      <span class="search-term">"Service Delivery Manager" "healthcare" regional</span>
+      <span class="search-term">"IT Team Leader" "hospital" OR "health district"</span>
+    </div>
+  </div>
+
+  <div class="search-block">
+    <div class="search-block-header"><span class="search-block-title">Block 3 — IT Staffing Recruiters for Regional Placements</span></div>
+    <div class="search-block-body">
+      <span class="search-term">"IT recruiter" "Talent International" OR "Finite Recruitment" OR "DFP"</span>
+      <span class="search-term">"technology recruiter" "government" OR "healthcare" Australia</span>
+      <span class="search-term">"IT staffing" "regional" Australia</span>
+      <span class="search-term">"helpdesk recruiter" OR "IT support recruiter" Australia</span>
+    </div>
+  </div>
+
+  <div class="search-block">
+    <div class="search-block-header"><span class="search-block-title">Block 4 — Peer Outreach / Referral Targets</span></div>
+    <div class="search-block-body">
+      <span class="search-term">"IT Support Analyst" "regional" Australia</span>
+      <span class="search-term">"Systems Administrator" "MSP" "Wagga" OR "Ballarat" OR "Dubbo" OR "Orange"</span>
+      <span class="search-term">"Senior IT Support" "health" OR "council" regional NSW OR VIC</span>
+    </div>
+  </div>
+
+  <div class="insight mt-4">
+    <div class="insight-label">Boolean Upgrade</div>
+    <p>Try this string in LinkedIn People search for maximum reach: <strong style="color:var(--cream);">("IT Manager" OR "ICT Manager" OR "Service Desk Manager") AND ("MSP" OR "health" OR "council" OR "government") AND ("regional" OR "Wagga" OR "Ballarat" OR "Orange" OR "Dubbo" OR "Shepparton" OR "Albury")</strong>. Filter by 1st and 2nd connections first — a shared connection, even a weak one, dramatically increases reply rate. Work through 2nd connections before moving to 3rd.</p>
+  </div>
+</div>
+
+
+<!-- SECTION 05 — RESEARCH PROTOCOL -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <h2 class="section-title">What to Check Before You Message Anyone</h2>
+    <span class="section-sublabel">10 Minutes. Do This Every Time.</span>
+  </div>
+
+  <div class="insight">
+    <div class="insight-label">The Simple Rule</div>
+    <p>A message that says "I'm an IT support professional looking for opportunities" gets deleted in three seconds. A message that says "I noticed your team is supporting clinical systems across three regional sites — I've set up exactly that kind of AD environment in my home lab and I'd love to talk" gets a reply. The difference is ten minutes of research before you open LinkedIn to write. Do it every single time.</p>
+  </div>
+
+  <ol class="protocol-steps">
+    <li class="protocol-step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <div class="step-title">Open their LinkedIn profile. Click "Activity."</div>
+        <div class="step-body">Look for anything they've posted or commented on in the last 90 days. If they've posted about a team expansion, a new client win, a technology upgrade or a hiring challenge — that's your opening line. If they've commented on a post about IT staffing difficulties in regional areas, even better. If there's nothing, check whether any of their colleagues have posted on behalf of the company. <strong>One specific observation from their activity feed is worth ten generic lines about your background.</strong></div>
+      </div>
+    </li>
+    <li class="protocol-step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <div class="step-title">Go to their website. Look for IT infrastructure signals, recent growth announcements, or job listings buried in the footer.</div>
+        <div class="step-body">For MSPs: check their services page for the technology stack they support — if they list Active Directory, Microsoft 365 or Windows Server, Mayank's lab covers it exactly. For healthcare and councils: look for recent digital transformation announcements, new system rollouts or infrastructure upgrade news. For any company: check if they have a careers page. A job listing that's been up for 6+ weeks is a sign they're struggling to fill it — that's your signal to message the hiring manager directly rather than applying online.</div>
+      </div>
+    </li>
+    <li class="protocol-step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <div class="step-title">Check their jobs on SEEK and LinkedIn.</div>
+        <div class="step-body"><strong>Scenario 1 — IT support role listed 4+ weeks ago:</strong> They can't fill it. Don't apply through the portal — message the IT Manager directly and reference the specific role. This gets read before most applications. <strong>Scenario 2 — They're hiring in other departments but not IT:</strong> The IT team is probably stable but potentially understaffed and not yet approved to hire. Message the IT Manager asking whether they're planning to grow the team. <strong>Scenario 3 — No IT listings at all:</strong> Best scenario for Mayank. This means the conversation starts fresh — lead with how his profile fits their environment rather than reacting to a vacancy.</div>
+      </div>
+    </li>
+    <li class="protocol-step">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <div class="step-title">Google the company name + "IT" or "technology" or "digital" + 2025 or 2026.</div>
+        <div class="step-body">Look for news about technology investments, system upgrades or digital transformation projects. A regional hospital announcing a new clinical management system rollout needs IT support staff immediately. A council announcing a move to Microsoft 365 needs someone who already knows the environment. A regional MSP winning a new government contract will need to scale their helpdesk team. Any of these news items is a first-line opening for Mayank's outreach message — reference it specifically and connect it to his AD and M365 experience.</div>
+      </div>
+    </li>
+    <li class="protocol-step">
+      <div class="step-num">05</div>
+      <div class="step-content">
+        <div class="step-title">Write one sentence before you open LinkedIn to write the message.</div>
+        <div class="step-body">Answer this question on paper: <em>What is happening at this company right now that means they need someone who can do what Mayank does?</em> Three example answers to practise with: <em>"They just announced a Microsoft 365 rollout across their regional sites — I've configured M365 in a live AD environment and can support that deployment from day one."</em> Or: <em>"Their IT Support Officer role has been listed for 8 weeks — they're struggling to find someone willing to relocate, and I will."</em> Or: <em>"They're a 3-person IT team supporting 200 clinical staff — I've simulated exactly that ticket volume in my home lab and written the SOPs to manage it."</em> That sentence goes into the first line of the message. Not into a paragraph at the end.</div>
+      </div>
+    </li>
+  </ol>
+</div>
+
+
+<!-- SECTION 06 — TRIGGER SIGNALS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <h2 class="section-title">Green Lights — When a Company Is Ready for You</h2>
+    <span class="section-sublabel">6 Things to Look For. Spot One = Message Them Today.</span>
+  </div>
+
+  <p style="font-size:13px; color:var(--cream3); margin-bottom:20px;">When you see any of these six things, that company goes to the top of your list. It means right now — not in three months — there's a problem only Mayank's specific profile can solve.</p>
+
+  <div class="signal-grid">
+
+    <div class="signal-card">
+      <div class="signal-emoji">📋</div>
+      <div class="signal-title">IT Support Role Listed 4+ Weeks</div>
+      <div class="signal-body">A role that's been sitting on SEEK or LinkedIn for a month without being filled usually means they can't find someone willing to relocate, or their applicants haven't had the right certifications. This is Mayank's sweet spot — skip the portal and message the IT Manager directly referencing the specific role.</div>
+      <div class="signal-example">"I noticed your IT Support Officer role has been listed for a while — I'm CompTIA A+ certified, I have AD and Windows Server experience, and I'm ready to relocate to [location] immediately."</div>
+    </div>
+
+    <div class="signal-card">
+      <div class="signal-emoji">🏥</div>
+      <div class="signal-title">New Clinical System or M365 Rollout Announced</div>
+      <div class="signal-body">When a regional hospital, council or school announces a technology migration or new system deployment, they need IT support staff immediately — before, during and after the rollout. Mayank's M365 and AD experience makes him deployable into exactly this scenario from week one.</div>
+      <div class="signal-example">"I saw [organisation] is rolling out [system] across your regional sites — I've configured M365 and Active Directory in a live lab environment and would like to talk about supporting that transition."</div>
+    </div>
+
+    <div class="signal-card">
+      <div class="signal-emoji">📈</div>
+      <div class="signal-title">MSP Wins a New Regional Government Contract</div>
+      <div class="signal-body">When an MSP announces a new government or healthcare contract, they need to scale their helpdesk team immediately. These hiring needs often don't hit job boards for weeks. Messaging the Service Desk Manager the day the announcement goes up puts Mayank ahead of every applicant who waits for the listing.</div>
+      <div class="signal-example">"Congrats on the [contract] win — when MSPs scale up for government clients they usually need to add helpdesk capacity fast. I'm A+ certified, available immediately and happy to relocate."</div>
+    </div>
+
+    <div class="signal-card">
+      <div class="signal-emoji">👥</div>
+      <div class="signal-title">IT Manager Posts About Team Challenges or Staffing</div>
+      <div class="signal-body">If an IT Manager posts on LinkedIn about finding good L1/L2 candidates, working in a regional area, or struggling with helpdesk capacity — that is a direct invitation to respond. Don't wait. Comment thoughtfully and send a connection request with a personalised note the same day.</div>
+      <div class="signal-example">"Your post about finding regional IT talent resonated — I'm based in Canberra, CompTIA A+ certified, and actively looking to relocate to a regional area. Would it make sense to connect?"</div>
+    </div>
+
+    <div class="signal-card">
+      <div class="signal-emoji">🏢</div>
+      <div class="signal-title">Company Expanding to a New Regional Location</div>
+      <div class="signal-body">Any business opening a new office or site in a regional area will need IT setup and ongoing support. This is often the exact point at which they hire their first dedicated IT person for that location. Mayank's ability to set up and document an environment from scratch — as demonstrated in his home lab — is directly relevant here.</div>
+      <div class="signal-example">"I noticed [company] is expanding to [location] — setting up a new site's IT environment is something I've done from scratch in my home lab including AD, networking and documentation. Happy to talk."</div>
+    </div>
+
+    <div class="signal-card">
+      <div class="signal-emoji">🔄</div>
+      <div class="signal-title">IT Support Person Leaves or Gets Promoted (LinkedIn Update)</div>
+      <div class="signal-body">When someone in an IT support role at a target company updates their LinkedIn to show a new position, their old role just became vacant. Check the company's team page monthly. A departure at a small regional IT team creates immediate urgency. Message the IT Manager within 48 hours of spotting the update.</div>
+      <div class="signal-example">"I noticed [name] recently moved on from [company's] IT team — I'm A+ certified, available immediately and ready to relocate to [location]. Worth a quick conversation?"</div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- SECTION 07 — MESSAGE TEMPLATES -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <h2 class="section-title">Message Templates</h2>
+    <span class="section-sublabel">5 Templates · LinkedIn DM · Connection Note · Follow-Up</span>
+  </div>
+
+  <div class="insight">
+    <div class="insight-label">One Rule for Every Message</div>
+    <p>The message is about their world, not Mayank's background. Open with something specific you noticed about their company or situation. Name the exact problem that probably creates for them. Then — briefly — show you've already solved this. End with a low-friction ask. <strong>Their pain first. One proof point second. Simple ask third.</strong> Mayank's edge in every message is two things most L1/L2 candidates cannot say: he has built and documented a real Active Directory environment that anyone can verify on GitHub, and he will relocate to regional Australia immediately — no negotiation, no conditions.</p>
+  </div>
+
+  <!-- Template A -->
+  <div class="msg-block">
+    <div class="msg-header">
+      <div class="msg-header-left">
+        <div class="msg-title">Template A — IT Manager / Service Desk Manager at a Regional MSP</div>
+        <div class="msg-subtitle">Use when: They have an open IT support role or you've spotted a staffing signal</div>
+      </div>
+      <div class="msg-char">Lead with the relocation advantage. Be direct and specific.</div>
+    </div>
+    <div class="msg-body"><span class="placeholder">[CONNECTION REQUEST — 300 char max]</span>
+
+Hi <span class="placeholder">[First Name]</span>, I noticed <span class="placeholder">[company]</span> supports [healthcare/government/business] clients across regional [state] — I'm CompTIA A+ certified with hands-on AD and Windows Server experience, based in Canberra, and happy to relocate immediately. Worth connecting?
+
+---
+
+<span class="placeholder">[DM — 2–3 days after connecting]</span>
+
+Hi <span class="placeholder">[First Name]</span>,
+
+I noticed <span class="placeholder">[specific signal — e.g. your IT Support Officer role has been listed for a few weeks / you recently expanded your team's coverage in [region]]</span>.
+
+Finding certified L1/L2 candidates willing to relocate to regional Australia is genuinely hard — most people won't move. I will, immediately, with no conditions.
+
+I'm CompTIA A+ certified and I've built a full Active Directory environment on Windows Server 2022, deployed osTicket for helpdesk simulation, and published all five projects on GitHub so the work can be verified. I also wrote SOPs during my ANU internship that the team adopted as their primary reference after I left — so I document as I go, not as an afterthought.
+
+Canberra-based, 485 visa with full working rights until February 2029, available to start within days of an offer.
+
+Worth a 15-minute call?
+
+Mayank</div>
+    <div class="msg-annotation">
+      <div class="msg-annotation-row">The connection note leads with their context, not Mayank's bio — it frames him as relevant before they've even opened his profile.</div>
+      <div class="msg-annotation-row">The relocation line addresses the single biggest pain point for regional IT hiring managers upfront. It removes the objection before they think of it.</div>
+      <div class="msg-annotation-row">The GitHub reference gives them something to do immediately — a concrete portfolio they can check in 60 seconds, which is more persuasive than any list of skills.</div>
+      <div class="msg-annotation-row">"Within days of an offer" is more powerful than "immediately" — it signals genuine readiness without sounding desperate.</div>
+    </div>
+  </div>
+
+  <!-- Template B -->
+  <div class="msg-block">
+    <div class="msg-header">
+      <div class="msg-header-left">
+        <div class="msg-title">Template B — ICT Manager at a Regional Hospital or Local Council</div>
+        <div class="msg-subtitle">Use when: Targeting healthcare or government IT where documentation and process discipline matter most</div>
+      </div>
+      <div class="msg-char">Lead with documentation and process credibility. Drop the jargon.</div>
+    </div>
+    <div class="msg-body">Hi <span class="placeholder">[First Name]</span>,
+
+I noticed <span class="placeholder">[specific signal — e.g. your team recently announced a Microsoft 365 rollout / you're running IT support across multiple regional sites]</span>.
+
+Healthcare IT environments need support staff who follow process precisely, document everything, and escalate cleanly — that combination is rarer than the certifications alone.
+
+During my ANU internship I built SOPs for the team's entire data workflow from scratch — they were still using them as the main reference after I left. I also set up a full Active Directory environment on Windows Server 2022 in my home lab and deployed a ticketing system to simulate real helpdesk scenarios. That work is published on GitHub and can be independently verified.
+
+CompTIA A+ certified. ANU Master's in Business Information Systems. Full working rights to February 2029. Ready to relocate to [location] immediately.
+
+Worth a quick conversation?
+
+Mayank</div>
+    <div class="msg-annotation">
+      <div class="msg-annotation-row">Healthcare and government hiring managers don't want technical bravado — they want process discipline. The SOP angle leads with exactly what they need.</div>
+      <div class="msg-annotation-row">The GitHub reference makes Mayank's home lab a verifiable credential, not just a claimed one. In government and healthcare, credibility is everything.</div>
+      <div class="msg-annotation-row">Listing the ANU credential alongside CompTIA A+ gives Mayank academic credibility that most L1/L2 applicants lack — especially useful in public sector contexts.</div>
+    </div>
+  </div>
+
+  <!-- Template C -->
+  <div class="msg-block">
+    <div class="msg-header">
+      <div class="msg-header-left">
+        <div class="msg-title">Template C — IT Recruiter at a Regional Staffing Agency</div>
+        <div class="msg-subtitle">Use when: Reaching out to Talent International, Finite, DFP or similar agencies placing IT staff regionally</div>
+      </div>
+      <div class="msg-char">Make placement easy. Lead with what makes him placeable.</div>
+    </div>
+    <div class="msg-body">Hi <span class="placeholder">[First Name]</span>,
+
+I noticed you specialise in placing IT professionals <span class="placeholder">[in regional areas / with government and healthcare clients]</span>.
+
+Most L1/L2 candidates recruiters bring them are either over-qualified for regional roles or unwilling to relocate. I'm neither.
+
+CompTIA A+ certified, ANU Master's in Business Information Systems, full working rights until February 2029. I have hands-on Active Directory, Windows Server 2022, osTicket and M365 experience — all built in a self-run home lab that's published on GitHub. I've also written SOPs that were still in use after my ANU internship ended.
+
+I'm specifically targeting Level 1 and Level 2 IT support roles in regional Australia and I will relocate anywhere immediately. No restrictions, no conditions.
+
+Is there a conversation worth having about clients you're currently working with?
+
+Mayank</div>
+    <div class="msg-annotation">
+      <div class="msg-annotation-row">Recruiters need to place people fast. The opening line addresses their two most common problems with candidates immediately — overqualification and relocation hesitation.</div>
+      <div class="msg-annotation-row">The GitHub portfolio gives the recruiter something concrete to send to a client — it turns Mayank from a candidate into a credentialled shortlist option.</div>
+      <div class="msg-annotation-row">"No restrictions, no conditions" is a phrase recruiters love — it removes friction in the conversation before it starts.</div>
+    </div>
+  </div>
+
+  <!-- Template D -->
+  <div class="msg-block">
+    <div class="msg-header">
+      <div class="msg-header-left">
+        <div class="msg-title">Template D — Senior IT Support Analyst / Systems Administrator (Peer Outreach for Referral)</div>
+        <div class="msg-subtitle">Use when: Reaching someone 1–2 levels above. Asking for insight, not a job.</div>
+      </div>
+      <div class="msg-char">Peer tone. No job ask. Ask for a conversation.</div>
+    </div>
+    <div class="msg-body">Hi <span class="placeholder">[First Name]</span>,
+
+I came across your profile while researching <span class="placeholder">[company]</span> — I've been following what the IT team there has been doing with <span class="placeholder">[specific: their stack / regional setup / recent initiative]</span>.
+
+I'm a Canberra-based IT support professional — CompTIA A+ certified, hands-on with Active Directory, Windows Server 2022 and osTicket — currently looking to move into a regional L1/L2 role. Actively looking to relocate.
+
+Not asking you to hire me. Just genuinely curious how your team is structured and whether there are paths that don't always make it onto the job boards. Regional IT is a world I want to understand better before I move.
+
+Happy to grab a virtual coffee if useful.
+
+Mayank</div>
+    <div class="msg-annotation">
+      <div class="msg-annotation-row">Peer outreach works when it's genuinely curious rather than transactional. The framing here is "I want to learn from you" — which most people respond to positively.</div>
+      <div class="msg-annotation-row">Mentioning the specific tech stack shows Mayank has done his research — it's not a cold copy-paste, and that difference is immediately obvious to the recipient.</div>
+      <div class="msg-annotation-row">"Not asking you to hire me" takes all pressure off the conversation and makes a reply easy. The referral often comes naturally once the relationship is established.</div>
+    </div>
+  </div>
+
+  <!-- Template E -->
+  <div class="msg-block">
+    <div class="msg-header">
+      <div class="msg-header-left">
+        <div class="msg-title">Template E — Follow-Up (No Reply After 7 Days)</div>
+        <div class="msg-subtitle">Use when: First message ignored. Once only. Then move on.</div>
+      </div>
+      <div class="msg-char">Shorter than the first. No apology.</div>
+    </div>
+    <div class="msg-body">Hi <span class="placeholder">[First Name]</span>,
+
+Just following up in case my last message got buried.
+
+Canberra-based IT support professional — CompTIA A+ certified, Active Directory and Windows Server 2022 experience, full working rights to February 2029. Ready to relocate anywhere in regional Australia immediately. I have a GitHub portfolio with five completed home lab projects if that's useful context.
+
+If the timing's off, no problem at all. If there's something worth exploring, I'm easy to reach.
+
+Mayank</div>
+    <div class="msg-annotation">
+      <div class="msg-annotation-row">"In case it got buried" — assumes good faith. No guilt. Easy to open and reply to.</div>
+      <div class="msg-annotation-row">Shorter than the first message. Confident people don't over-explain when following up.</div>
+      <div class="msg-annotation-row">Send this once. If no reply: mark as dead, move on. No third message. Ever.</div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- SECTION 08 — THE RULES -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <h2 class="section-title">The Rules</h2>
+    <span class="section-sublabel">What Works. What Kills the Message.</span>
+  </div>
+
+  <div class="do-dont">
+    <div class="dd-card do">
+      <div class="dd-header">✓ Do This</div>
+      <div class="dd-body">
+        <ul>
+          <li>Reference something specific about their company or situation in line one. Every single time — a job listing, a news item, a LinkedIn post, a technology announcement. Generic openers get deleted.</li>
+          <li>Match the message to the audience. IT Manager at an MSP = lead with the relocation advantage and the GitHub portfolio. ICT Manager at a hospital = lead with process discipline and the SOP track record. IT Recruiter = lead with what makes Mayank easy to place. The differentiator shifts based on what each audience cares about most.</li>
+          <li>Use one number per message — pick from: 6,000+ records managed, 50+ tools diagnosed, 5 home lab projects published, 4 helpdesk scenarios simulated, 2 SOPs that outlived his internship. Each one tells a complete story on its own.</li>
+          <li>Lead with the relocation availability when the company is in a regional area and the role has been open for weeks. That is the differentiator no other candidate at this level has — use it in the first three lines, not buried at the bottom.</li>
+          <li>Connect first, DM 2–3 days later. A person who accepted the request is already warmer than a cold DM. Use the connection note to establish relevance, then the DM to make the ask.</li>
+          <li>Follow up once at day 7. Then mark as dead and move on. Two messages maximum.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="dd-card dont">
+      <div class="dd-header">✗ Never This</div>
+      <div class="dd-body">
+        <ul>
+          <li>"I hope this message finds you well" or "I am passionate about IT." Delete. Every time.</li>
+          <li>Listing every tool — Active Directory, osTicket, VirtualBox, Windows Server, TCP/IP, DNS, DHCP, Microsoft 365, MySQL, Python, Octoparse — in the message. Pick what's relevant to them. The rest goes on the resume.</li>
+          <li>Leading with "I am currently looking for opportunities." This centres Mayank, not them. Their problem comes first.</li>
+          <li>Sending the same message to 50 people with only the name changed. People talk — especially in regional IT communities where everyone knows everyone.</li>
+          <li>Mentioning the 485 visa unprompted in early messages — the fact he has full working rights until 2029 is the relevant detail. Lead with that, not the visa class.</li>
+          <li>Sending a third follow-up. It signals desperation, not persistence.</li>
+          <li>Apologising for reaching out. Mayank is offering to solve a real problem — relocating to fill a role that's been sitting open for months. That needs no apology.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- SECTION 09 — TRACKING -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <h2 class="section-title">Tracking System</h2>
+    <span class="section-sublabel">Google Sheet · Update Daily</span>
+  </div>
+
+  <div class="insight">
+    <div class="insight-label">The Only Number That Matters Every Friday</div>
+    <p><strong>Reply rate.</strong> Below 15% means fix the message before sending more. Above 25% means it's working. Above 40% means the regional relocation + GitHub portfolio framing is landing perfectly. Fix the message before fixing the volume — one well-placed message to the right IT Manager beats ten generic ones to the wrong inbox.</p>
+  </div>
+
+  <table class="track-table">
+    <thead>
+      <tr>
+        <th>Person</th>
+        <th>Company</th>
+        <th>Title</th>
+        <th>Trigger Signal</th>
+        <th>Template</th>
+        <th>Date Sent</th>
+        <th>Status</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>James Thornton</td>
+        <td>Commander IT</td>
+        <td>Service Desk Manager</td>
+        <td>IT Support Officer role listed 6 weeks on SEEK</td>
+        <td>A</td>
+        <td>30 Jun 2026</td>
+        <td><span class="status-pill sp-sent">Sent</span></td>
+        <td>Led with open role + relocation angle. GitHub link included.</td>
+      </tr>
+      <tr>
+        <td>Sarah Nguyen</td>
+        <td>Murrumbidgee Local Health District</td>
+        <td>ICT Manager</td>
+        <td>New clinical system rollout announced on LinkedIn</td>
+        <td>B</td>
+        <td>01 Jul 2026</td>
+        <td><span class="status-pill sp-replied">Replied</span></td>
+        <td>She asked for the resume. Send tailored version highlighting SOP work and AD experience.</td>
+      </tr>
+      <tr>
+        <td>Priya Sharma</td>
+        <td>Talent International</td>
+        <td>IT Recruiter</td>
+        <td>Posts regularly about regional IT placements</td>
+        <td>C</td>
+        <td>28 Jun 2026</td>
+        <td><span class="status-pill sp-followup">Follow-Up Due</span></td>
+        <td>Template C. Follow up 5 Jul 2026.</td>
+      </tr>
+      <tr>
+        <td>Michael Barrett</td>
+        <td>Orange City Council</td>
+        <td>IT Manager</td>
+        <td>Team member updated LinkedIn to show new role — vacancy likely</td>
+        <td>A</td>
+        <td>25 Jun 2026</td>
+        <td><span class="status-pill sp-dead">No Reply</span></td>
+        <td>Followed up 2 Jul 2026. Dead. Move on.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="divider">
+
+<div class="insight">
+  <div class="insight-label">The Mindset That Makes This Work</div>
+  <p>Mayank is not asking for an opportunity. He's offering something that is genuinely rare at his level — a CompTIA A+ certified IT support professional with a Master's from ANU, a fully documented home lab anyone can inspect on GitHub, and the absolute willingness to relocate to regional Australia immediately. The market is full of IT support candidates who have a certification and nothing else. It's almost empty of candidates at his level who have also built a real Active Directory environment, deployed a live ticketing system, written SOPs that outlasted their placement, and will move to Wagga or Ballarat or Dubbo tomorrow. That's the positioning. That's the message. Own it without apology.</p>
+</div>
+
+<div class="footer">
+  <div class="footer-brand">Ark<span>.</span></div>
+  <div class="footer-meta">Mayank Rale · Cold Outreach Playbook · Confidential · © 2026 Ark Abroad</div>
+</div>
+
+</div>
+</body>
+</html>
